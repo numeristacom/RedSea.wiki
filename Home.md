@@ -17,7 +17,7 @@ The end result, was RedSea, taken from the story of the parting of the Red Sea, 
 - [[A debug library|debug]] that can display program flow when debug mode is enabled (the display may not be pretty, but gives you details about what is being executed in the library, and can be configured to provide detailed stack traces when required
 - [[A database helper library|db], based on PHP Data Objects, that tries to make reading and writing to MariaDB and SQLite databases easier, including a "full record" system that allows reading and writing to a single table record, respecting the data structure, and neutralising SQL injections.
 - **In Alpha:** [[A caching library|cache]], that allows the template system to be bypassed and pull a pre-rendered version of a page from local storage/
-- [[A timer library|timer]] that allows you to time what your code is doing.
+- [[A timer library|timer]] that allows you to time parts of your code execution with 2 static method calls.
 - [[A stand-alone PHP test suite|test suites]] that displays what the library can do, for demonstration and live research purposes.
 
 The code is fully documented using the PHPDoc structure, and the code is designed to be easy to understand, with inline comments that explain any strange or "hairy" parts.
