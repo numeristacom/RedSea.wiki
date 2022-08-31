@@ -12,7 +12,7 @@ This file sets up the RedSea-specific constants for both command line or webserv
 |--------|-------|------------|----------|
 |``RS_EOL``|End Of Line|Uses the ``PHP_EOL``internal PHP constant, allowing different end of line characters on Windows or *nix|HTML ``<br>`` tag|
 |``RS_HR``|Horizonal Rule|A string of 70 ``-``symbols|HTML ``<HR>``tag|
-|``RS_CLI``|Command line flag|TRUE|FALSE|
+|``RS_CLI``|Command line flag|Constant is set to TRUE|Constant is set to FALSE|
 
 ### Other constants
 |Constant|Meaning|
