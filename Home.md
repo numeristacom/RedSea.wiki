@@ -7,11 +7,11 @@
 - Elements
 - Galore
 
-    
+```
 <?php
 # Hello world
 ?>
-    
+```    
 
 [[linkText]]
 
