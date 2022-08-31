@@ -8,9 +8,13 @@
 - Galore
 
 ---
+   <?php
+   # Hello world
+   ?>
+---
 
-[linkText]
+[[linkText]]
 
 [Google is here](https://www.google.com)
 
-[internal text|linkText]
+[[internal text|linkText]]
