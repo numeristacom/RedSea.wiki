@@ -1,7 +1,7 @@
 # The Timer library:
 
-|Namespace|RedSea|
-|File path|``inc/timer.inc.php``|
+- Namespace: ``RedSea``
+- File Path: ``inc/timer.inc.php``
 
 ## ``timer`` class
 
