@@ -20,7 +20,7 @@ The end result, was RedSea, taken from the story of the parting of the Red Sea, 
 - [[A timer library|timer]] that allows you to time parts of your code execution with 2 static method calls.
 - [[A stand-alone PHP test suite|test suites]] that displays what the library can do, for demonstration and live research purposes.
 
-The code is fully documented using the PHPDoc structure, and the code is designed to be easy to understand, with inline comments that explain any strange or "hairy" parts.
+The code is fully documented using the PHPdoc/Javadoc structure, and the code is designed to be easy to understand, with inline comments that explain any strange or "hairy" parts.
 
 The cache library needs further testing, but you can probably make better performance gains using PHP-FPM or Memcache where possible depending on your hosting platform.
 
