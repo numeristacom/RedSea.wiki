@@ -26,6 +26,6 @@ The code is fully documented using the PHPDoc structure, and the code is designe
 
 The code has been designed for performance in mind, but there are some code-heavy methods, including the "single record" manipulation classes, where the added ease of letting the library do field, error and type checking comes at a cost of a lot of processing code. This is ideally suited for backoffice data entry allowing simple read/write and update to specific database records, without requiring direct access to SQL (although you can use the SQL intervaces of the DB connection class, or just use PDO directly outside the library if you want.
 
-All of the classes make a call to a ``debug::flow()`` method that displays class execution, depending on your set debug level. For high-performance sites, these debug::flow() calls can be removed, and it will have no effect on program execution.
+All of the classes make a call to a ``debug::flow()`` method that displays class execution, depending on your set debug level. For high-performance sites, these calls can be removed, and it will have no effect on program execution.
 
 There are some library dependancies, for example, all the classes make use of the debug class for consistant error reporting, crash reporting, and the string class for consistant string manipulation, especially SQL escaping.
