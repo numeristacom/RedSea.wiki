@@ -4,7 +4,7 @@ A templating library helping you to seperate PHP code and HTML content
 
 ## History
 
-RedSea in different variations has been used by me personally since 2005 where I was working to create a templating system for a new website where the graphics designer knew nothing about coding, and I didn't want to spend too long integrating code into his pages ( _especially after looking at the internal code of Wordpress templates... although today, I'm not sure my libraries are much better_ )
+RedSea in different variations has been used by me personally since 2005 where I was working to create a templating system for a new website where the graphics designer knew nothing about coding, and I didn't want to spend too long integrating code into his pages ( _especially after looking at the internal code of Wordpress templates... although today, I'm not sure my libraries are much better :)_ )
 
 The end result, was RedSea, taken from the story of the parting of the Red Sea, my system seperates code from HTML content, and attempts to help bridge the gap by allowing PHP generation of HTML elements that can be added by placeholders, and can use pre-defined blocks of raw HTML lifted from DIV's in one file, and placed in specific DIV's in another.
 
