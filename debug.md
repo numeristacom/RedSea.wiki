@@ -26,9 +26,11 @@ Encapsulates all the class methods.
 
 isplays program flow. When no arguments are provided, it can be used to trace through program execution by outputting the calling function/method's name, file and line number. If parameters are set then these details will be output too.
 
-> ``RedSea\debug::flow()``
+```
+RedSea\debug::flow()
 
-> ``RedSea\debug::flow(optional $message, $optional $extraData, optional $backupTraceLevels = 0, optional $returnFlow = false)``
+RedSea\debug::flow(optional $message, $optional $extraData, optional $backupTraceLevels = 0, optional $returnFlow = false)
+```
 
 ### Parameters
 
