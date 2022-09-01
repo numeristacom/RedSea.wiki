@@ -2,8 +2,8 @@
 
 ## Definition
 
-Namespace: RedSea
-File: ``inc/debug.inc.php``
+- Namespace: RedSea
+- File: ``inc/debug.inc.php``
 
 Description of the method or class
 
@@ -11,7 +11,8 @@ Description of the method or class
 
 ## Parameters
 
-datatytype ``parameterName``
+### datatytype ``parameterName``
+
 Description of the parameter
 
 ## Returns
