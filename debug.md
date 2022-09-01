@@ -139,7 +139,7 @@ If extended debug is disabled (set to 0) then only an error code, based on the c
 The logged errors will contain the same error code based on the server time, so you can match a logged error against a reported issue.
 
 ```
-RedSea\debug::fatal($message, optional $extraDetails)
+debug::fatal($message, optional $extraDetails)
 ```
 
 ### Parameters
