@@ -16,7 +16,7 @@ The end result, was RedSea, taken from the story of the parting of the Red Sea, 
 |[[Templating library\|template]]|Allows you to link pre-defined HTML templates with seperate PHP logic|
 |[[An HTML form generation engine|html]]|allows the custom creation of HTML form controls in PHP that can then be included in a RedSea managed template at run-time|
 |[[String helper library\|string]]|Some methods for string manipulation, including SQL value escaping
-|[[Debug library|debug]]\|Display program flow when debug mode is enabled (the display may not be pretty, but gives you details about what is being executed in the library), and can be configured to provide detailed stack traces when required|
+|[[Debug library\|debug]]|Display program flow when debug mode is enabled (the display may not be pretty, but gives you details about what is being executed in the library), and can be configured to provide detailed stack traces when required|
 |[[Database helper library\|db]]|Based on PHP Data Objects, this library tries to make reading and writing to MariaDB and SQLite databases easier, including a "full record" system that allows reading and writing to a single table record, respecting the data structure, and neutralising SQL injections.|
 |**In Alpha:** [[A caching library\|cache]]|Allows the template generation system to bypass rendering of a page, instead loading and displaying a locally pre-rendered file.|
 |[[A timer library\|timer]]|Allows you to time parts of your code execution with 2 static method calls.|
