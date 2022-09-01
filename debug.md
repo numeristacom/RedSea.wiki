@@ -2,13 +2,15 @@
 
 ## Definition
 
-Namespace:
-File:
+Namespace: RedSea
+File: ``inc/debug.inc.php``
 
 Description of the method or class
+
 > ``Prototype``
 
 ## Parameters
+
 datatytype ``parameterName``
 Description of the parameter
 
@@ -21,4 +23,5 @@ Description of response.
 ## Examples
 
 #### Example Name
+
 ```Code Example```
