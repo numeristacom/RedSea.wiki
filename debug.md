@@ -70,7 +70,7 @@ This value sets how far back flow needs to check in the stack trace to get to ob
 
 By default the value is ``0``meaning it will take the details of the immediately previous function or method from the stack trace to display the calling details. 
 
-#### optional boolean ``$returnFlow`` default `false``
+#### optional boolean ``$returnFlow`` default ``false``
 
 Indicates to the method if the program flow data is to be directly output to screen/browser or returned as a string to a calling function.
 
@@ -155,7 +155,8 @@ RedSea\debug::err("You have not entered a value", $array('Field', $value));
 
 This static method handles fatal errors that appear in the code and stops program execution. If extended debug mode is enabled, then the full fatal error message will be displayed on screen. 
 
-If extended debug is disabled (set to 0) then only an error code, based on the current server time, will be displayed, as not do provide details of the inner working of the code to a user, but details will be logged, depending on the current execution context:
+If extended debug is disabled (set to 0) then only an error code, based on the current server time, will be displayed, to avoid providing errors that could expose the inner working of the code to a user, but details will be logged, depending on the current execution context:
+
 - In CLI mode, fatal errors are logged to a file called ``debug.log``, that will be created or appended to in the current directory of the running script.
 - In Web Server mode, the errors will be logged to the webserver's default log.
 
