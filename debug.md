@@ -17,6 +17,24 @@ Encapsulates all the class methods.
 
 > All class methods and properties are static so this class does not require instantiation.
 
+### Properties
+
+#### public static $errorFlag = false
+
+Contains the class error flag. Default value is ``false``. If an error message is stored in the ``$lastErrorMessage`` property by the ``setErrorMessage()`` method, this property will be set to ``true``.
+
+#### public static $debugLevel = 0;
+
+Contains the class debug level:
+- 0: All debug features deactivated
+- 1: Program flow and message output of ``debug::err()`` methods are displayed to screen
+- 2: Debug level 1 + dump of all optional extra mixed values (strings or arrays) displayed to screen.
+
+#### public static $lastErrorMessage = null;
+
+Contains the last error message that was stored in the class. When set via the ``debug::setErrorMessage()`` method, the ``$errorFlag`` property will be reset to ``true``. When returned and cleared by the ``debug::getLastError()`` method, the value is cleared and the ``$errorFlag``property will be reset to ``false``.
+---
+
 ## debug::flow() static method
 
 ### Definition
@@ -82,6 +100,8 @@ myFunction() - /path/to/test/test.php:9
 
 If the debug level was set to 0, then no program flow will be displayed.
 
+---
+
 ## debug::err() static method
 
 ### Definition
@@ -99,7 +119,7 @@ RedSea\debug::err($message, optional $extraDetails)
 
 #### string ``$message``
 
-Error message to store in the class, and to be returned with the ``RedSea\debug::getLastError()`` method.
+Error message to store in the class, and to be returned with the ``RedSea\debug::getLastError()`` method, and sets the class error flag ``$errorFlag`` to ``true``
 
 ### Returns
 
@@ -122,6 +142,8 @@ In addition to the example above, if extended debugging is enabled (setting the 
 ```
 RedSea\debug::err("You have not entered a value", $array('Field', $value));
 ```
+
+---
 
 ## RedSea\debug::fatal($message, optional $extraDetails) static method
 
@@ -207,74 +229,69 @@ Program halted
 ----------------------------------------------------------------------
 ```
 
-## methodName(parameters) method/class
+---
+
+## debug::setLastError(string $error) static method
 
 ### Definition
 
 - Namespace: RedSea
 - File: ``inc/debug.inc.php``
 
-Description of the method or class
+Sets an error message into the ``debug`` static class ``$lastErrorMessage`` property, and sets the class error flag ``$errorFlag`` to ``true``
 
 ```
-Prototype
+RedSea\debug::setLastError($message)
 ```
 
 ### Parameters
 
-#### datatytype ``parameterName``
+#### string ``$message``
 
-Description of the parameter
+Error message to set.
 
 ### Returns
 
-Datatype
-
-Description of response.
+This method does not return a value.
 
 ### Examples
 
-#### Example Name
+#### Setting an error message
+
+This will set the error message ``Something went wrong`` in the class' error message, which can be retrived with the ``debug::getLastError()`` method, and will set the class' error flag to ``true``.
 
 ```
-Code Example
+RedSea\debug::setErrorMessage('Something went wrong');
 ```
 
 ----
 
-
-
-
-## methodName(parameters) method/class
+## debug:getLastError() static method
 
 ### Definition
 
 - Namespace: RedSea
 - File: ``inc/debug.inc.php``
 
-Description of the method or class
+Returns the last error set in the class, and resets the class error flag to ``false``.
 
 ```
-Prototype
+$string = RedSea\debug::getLastError();
 ```
 
 ### Parameters
-
-#### datatytype ``parameterName``
-
-Description of the parameter
+This method does not require parameters.
 
 ### Returns
 
-Datatype
-
-Description of response.
+String containing the last stored error message.
 
 ### Examples
 
-#### Example Name
+#### Get the last error message and reset the error flag:
 
 ```
-Code Example
+$val = RedSea\debug::getLastError();
+echo $val;
 ```
-
+---
