@@ -63,6 +63,18 @@ If the value is set to ``false`` (which is the default value), then the debug de
 
 ### Examples
 
-#### Example Name
+#### Viewing program flow
 
-```Code Example```
+Calling ``flow()`` from a function called ``myFunction();`` from a file called ``test.php`` that includes the debug library set to a debug level other than 0:
+
+> ```RedSea\debug::$debugLevel = 1;``
+> ```RedSea\debug::flow();```
+
+Will output to screen the indication that the function ``myFunction()`` called ``flow()``from line 9 of the file ``test.php``
+
+> ```myFunction() - /pat/to/test/test.php:9```
+
+If the debug level was set to 0, then no program flow will be displayed.
+
+
+
