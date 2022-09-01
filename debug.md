@@ -23,27 +23,27 @@ Encapsulates all the class methods.
 
 Contains the class error flag. Default value is ``false``. If an error message is stored in the ``$lastErrorMessage`` property by the ``setErrorMessage()`` method, this property will be set to ``true``.
 
-#### public static $debugLevel = 0;
+#### ``public static $debugLevel = 0;``
 
 Contains the class debug level:
 - 0: All debug features deactivated
 - 1: Program flow and message output of ``debug::err()`` methods are displayed to screen
 - 2: Debug level 1 + dump of all optional extra mixed values (strings or arrays) displayed to screen.
 
-#### public static $lastErrorMessage = null;
+#### ``public static $lastErrorMessage = null;``
 
 Contains the last error message that was stored in the class. When set via the ``debug::setErrorMessage()`` method, the ``$errorFlag`` property will be reset to ``true``. When returned and cleared by the ``debug::getLastError()`` method, the value is cleared and the ``$errorFlag``property will be reset to ``false``.
 
 ---
 
-## debug::flow() static method
+## ``debug::flow()`` static method
 
 ### Definition
 
 - Namespace: RedSea
 - File: ``inc/debug.inc.php``
 
-isplays program flow. When no arguments are provided, it can be used to trace through program execution by outputting the calling function/method's name, file and line number. If parameters are set then these details will be output too.
+Displays program flow. When no arguments are provided, it can be used to trace through program execution by outputting the calling function/method's name, file and line number. If parameters are set then these details will be output too.
 
 ```
 RedSea\debug::flow()
@@ -103,7 +103,7 @@ If the debug level was set to 0, then no program flow will be displayed.
 
 ---
 
-## debug::err() static method
+## ``debug::err()`` static method
 
 ### Definition
 
@@ -146,7 +146,7 @@ RedSea\debug::err("You have not entered a value", $array('Field', $value));
 
 ---
 
-## RedSea\debug::fatal($message, optional $extraDetails) static method
+## ``debug::fatal($message, optional $extraDetails)`` static method
 
 ### Definition
 
@@ -232,7 +232,7 @@ Program halted
 
 ---
 
-## debug::setLastError(string $error) static method
+## ``debug::setLastError(string $error)`` static method
 
 ### Definition
 
@@ -267,7 +267,7 @@ RedSea\debug::setErrorMessage('Something went wrong');
 
 ----
 
-## debug:getLastError() static method
+## ``debug:getLastError()`` static method
 
 ### Definition
 
