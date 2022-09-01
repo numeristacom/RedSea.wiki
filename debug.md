@@ -19,7 +19,7 @@ Encapsulates all the class methods.
 
 ### Properties
 
-#### public static $errorFlag = false
+#### ``public static $errorFlag = false``
 
 Contains the class error flag. Default value is ``false``. If an error message is stored in the ``$lastErrorMessage`` property by the ``setErrorMessage()`` method, this property will be set to ``true``.
 
