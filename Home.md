@@ -8,7 +8,7 @@ RedSea in different variations has been used by me personally since 2005 where I
 
 The end result, was RedSea, taken from the story of the parting of the Red Sea, my system seperates code from HTML content, and attempts to help bridge the gap by allowing PHP generation of HTML elements that can be added by placeholders, and can use pre-defined blocks of raw HTML lifted from DIV's in one file, and placed in specific DIV's in another.
 
-## Features
+## Features & Class Libraries
 
 |Documentation link|Description|
 |------------------|------------|
