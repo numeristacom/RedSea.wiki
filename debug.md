@@ -1,4 +1,4 @@
-	# methodName(parameters) method/class
+# methodName(parameters) method/class
 
 ## Definition
 
