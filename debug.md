@@ -1,27 +1,66 @@
-# methodName(parameters) method/class
+# debug.inc.php
 
-## Definition
+The debug library contains processes to display program flow, debug information and fatal error management.
+
+It contains static class providing debug reporting services to the RedSea library and is also usable in any custom code that implements the RedSea class library.
+
+The libray contains one class: ``debug``.
+
+## ``debug`` class
+
+### Definition
 
 - Namespace: RedSea
 - File: ``inc/debug.inc.php``
 
-Description of the method or class
+Encapsulates all the class methods.
 
-> ``Prototype``
+> All class methods and properties are static so this class does not require instantiation.
 
-## Parameters
+## debug::flow() static method
 
-### datatytype ``parameterName``
+### Definition
 
-Description of the parameter
+- Namespace: RedSea
+- File: ``inc/debug.inc.php``
 
-## Returns
+isplays program flow. When no arguments are provided, it can be used to trace through program execution by outputting the calling function/method's name, file and line number. If parameters are set then these details will be output too.
 
-Datatype
+> ``RedSea\debug::flow()``
+> ``RedSea\debug::flow(optional $message, $optional $extraData, optional $backupTraceLevels = 0, optional $returnFlow = false)``
 
-Description of response.
+### Parameters
 
-## Examples
+#### No parameters set
+If no parameters are set, and debug mode is enabled, then the static class will just return the name and line of the function that called ``debug::flow()``
+
+#### optional string ``$message``
+
+Defines a string to display as an error message along with program flow.
+
+#### optional mixed ``$extraData``
+
+Extra information to be displayed as a response. This information may be scalar (strings, integers) or superscalar (arrays, objects...) that would.
+
+#### optional mixed ``$backupTraceLevels`` default ``0``
+
+This value sets how far back flow needs to check in the stack trace to get to obtain the source calling function or method, as some of the calls may be indirect throughout the library.
+
+By default the value is ``0``meaning it will take the details of the immediately previous function or method from the stack trace to display the calling details. 
+
+#### optional boolean ``$returnFlow`` default `false``
+
+Indicates to the method if the program flow data is to be directly output to screen/browser or returned as a string to a calling function.
+
+This is useful when you want to capture debug flow information, but want to log the details to a logfile or system log, rather than display directly to screen.
+
+### Returns
+
+if the optional ``$returnFlow = true``then the debug data will be returned.
+
+If the value is set to ``false`` (which is the default value), then the debug details will be directly output to the page, otherwise details will be returned to the calling function.
+
+### Examples
 
 #### Example Name
 
