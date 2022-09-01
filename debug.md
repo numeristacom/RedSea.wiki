@@ -33,6 +33,7 @@ Contains the class debug level:
 #### public static $lastErrorMessage = null;
 
 Contains the last error message that was stored in the class. When set via the ``debug::setErrorMessage()`` method, the ``$errorFlag`` property will be reset to ``true``. When returned and cleared by the ``debug::getLastError()`` method, the value is cleared and the ``$errorFlag``property will be reset to ``false``.
+
 ---
 
 ## debug::flow() static method
