@@ -23,7 +23,7 @@ This library contains the following classes:
 - Namespace: RedSea
 - File: ``inc/debug.inc.php``
 
-Generates an HTML ``HTML`` input tag, accepting most if not all of the functionality defined [[on the W3CSchools site]](https://www.w3schools.com/tags/tag_input.asp)
+Generates an HTML ``HTML`` input tag, accepting most if not all of the functionality defined [on the W3CSchools site](https://www.w3schools.com/tags/tag_input.asp)
 
 ```
 $object = new RedSea\input($inputType);
