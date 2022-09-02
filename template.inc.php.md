@@ -46,7 +46,7 @@ Private property that stores the RedSea variable delimiter string. By default, t
 
 ---
 
-## ``template->__constructor method
+## ``template->__constructor`` method
 
 ### Definition
 
@@ -78,7 +78,7 @@ Boolean
 
 ---
 
-## template->set() method
+## ``template->set()`` method
 
 ### Definition
 
@@ -126,7 +126,7 @@ $templ->set('name', ' ' . $lastName, true);
 
 ---
 
-## $template->get() method
+## ``template->get()`` method
 
 ### Definition
 
