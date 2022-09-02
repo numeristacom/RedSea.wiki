@@ -1,3 +1,7 @@
+# File ``inc/timer.inc.php``
+
+This file contains a series of static methods to manage timing counters that can be used to time parts of your code execution, based of the PHP ``microtime()`` function.
+
 - Namespace: ``RedSea``
 - File Path: ``inc/timer.inc.php``
 
