@@ -1,4 +1,4 @@
-# The General Include File
+# File ``include.inc.php``
 
 Path: ``redsea.inc.php``
 
