@@ -4,7 +4,7 @@ The debug library contains processes to display program flow, debug information 
 
 It contains static class providing debug reporting services to the RedSea library and is also usable in any custom code that implements the RedSea class library.
 
-The libray contains one class: ``debug``.
+The library file contains one class: ``debug``.
 
 ## ``debug`` class
 
