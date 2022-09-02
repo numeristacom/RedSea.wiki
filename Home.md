@@ -12,7 +12,7 @@ The end result, was RedSea, taken from the story of the parting of the Red Sea, 
 
 |Documentation link|Description|
 |------------------|------------|
-|[[General loader file\|include]]|The loader file loads all the libraries, and also sets constants to allow the library to work in a webserver or command line environment.|
+|[[General loader file\|include.inc.php]]|The loader file loads all the libraries, and also sets constants to allow the library to work in a webserver or command line environment.|
 |[[Templating library\|template]]|Allows you to link pre-defined HTML templates with seperate PHP logic|
 |[[An HTML form generation engine\|html]]|allows the custom creation of HTML form controls in PHP that can then be included in a RedSea managed template at run-time|
 |[[String helper library\|string]]|Some methods for string manipulation, including SQL value escaping
