@@ -1,5 +1,3 @@
-# The Timer library:
-
 - Namespace: ``RedSea``
 - File Path: ``inc/timer.inc.php``
 
