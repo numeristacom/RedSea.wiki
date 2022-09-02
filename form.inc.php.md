@@ -22,8 +22,54 @@ This library contains the following elements:
 Description of the method or class
 
 ```
-Prototype
+$object = new RedSea\input($inputType);
 ```
+
+
+### Properties
+
+#### ``use commonHtmlProperties;``
+
+Uses and requires the HTML common properties trait
+
+#### ``protected $tagAttrArray = array();``
+
+The HTML ``input`` tag requires a specific attribute type to define it's functionality. This array contains the following ``input`` tag specific attribute types:
+
+- ``accept``
+- ``autocomplete``
+- ``autofocus``
+- ``checked``
+- ``disabled``
+- ``dirname``
+- ``form``
+- ``formaction``
+- ``formenct``
+- ``formmethod``
+- ``formonvalidate``
+- ``formtarget``
+- ``list``
+- ``tab``
+- ``maxlength
+- ``min
+- ``minlength``
+- ``multiple``
+- ``name``
+- ``pattern``
+- ``placeholder``
+- ``readonly``
+- ``required``
+- ``size``
+- ``step``
+- ``type``
+- ``value``
+
+#### ``protected $inputTypeArray = array();``
+
+The HTML ``input`` tag requires a specific input types to define what sort of input the tag can handle and how the input tag will be rendered by a browser. This array contains the following ``input`` tag specific types:
+
+- ````
+- ````
 
 ### Parameters
 
