@@ -14,7 +14,7 @@ The end result, was RedSea, taken from the story of the parting of the Red Sea, 
 |------------------|------------|
 |[[General loader file\|include.inc.php]]|The loader file loads all the libraries, and also sets constants to allow the library to work in a webserver or command line environment.|
 |[[Templating library\|template.inc.php]]|Allows you to link pre-defined HTML templates with seperate PHP logic|
-|[[An HTML form generation engine\|html.inc.php]]|allows the custom creation of HTML form controls in PHP that can then be included in a RedSea managed template at run-time|
+|[[An HTML form generation engine\|form.inc.php]]|allows the custom creation of HTML form controls in PHP that can then be included in a RedSea managed template at run-time|
 |[[String helper library\|string.inc.php]]|Some methods for string manipulation, including SQL value escaping
 |[[Debug library\|debug.inc.php]]|Display program flow when debug mode is enabled (the display may not be pretty, but gives you details about what is being executed in the library), and can be configured to provide detailed stack traces when required|
 |[[Database helper library\|db.inc.php]]|Based on PHP Data Objects, this library tries to make reading and writing to MariaDB and SQLite databases easier, including a "full record" system that allows reading and writing to a single table record, respecting the data structure, and neutralising SQL injections.|
