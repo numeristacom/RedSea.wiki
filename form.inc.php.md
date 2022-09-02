@@ -25,6 +25,11 @@ Description of the method or class
 $object = new RedSea\input($inputType);
 ```
 
+### Parameters
+
+#### string ``$inputType``
+
+Defines the type of ``<input>`` tag to generate. The string must match one of the values in the protected ``$inputTypeArray`` property.
 
 ### Properties
 
@@ -68,19 +73,28 @@ The HTML ``input`` tag requires a specific attribute type to define it's functio
 
 The HTML ``input`` tag requires a specific input types to define what sort of input the tag can handle and how the input tag will be rendered by a browser. This array contains the following ``input`` tag specific types:
 
-- ````
-- ````
-- ````
-- ````
-- ````
-- ````
-- ````
-- ````
-- ````
-- ````
-- ````
-- ````
-- ````
+- ``button``
+- ``checkbox``
+- ``color``
+- ``date``
+- ``datetime-local``
+- ``email``
+- ``file``
+- ``hidden``
+- ``image``
+- ``month``
+- ``number``
+- ``password``
+- ``radio``
+- ``range``
+- ``reset``
+- ``search``
+- ``submit``
+- ``tel``
+- ``text``
+- ``time``
+- ``url``
+- ``week``
 
 ### Parameters
 
