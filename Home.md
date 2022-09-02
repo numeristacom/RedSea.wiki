@@ -13,12 +13,12 @@ The end result, was RedSea, taken from the story of the parting of the Red Sea, 
 |Documentation link|Description|
 |------------------|------------|
 |[[General loader file\|include.inc.php]]|The loader file loads all the libraries, and also sets constants to allow the library to work in a webserver or command line environment.|
-|[[Templating library\|template]]|Allows you to link pre-defined HTML templates with seperate PHP logic|
-|[[An HTML form generation engine\|html]]|allows the custom creation of HTML form controls in PHP that can then be included in a RedSea managed template at run-time|
-|[[String helper library\|string]]|Some methods for string manipulation, including SQL value escaping
+|[[Templating library\|template.inc.php]]|Allows you to link pre-defined HTML templates with seperate PHP logic|
+|[[An HTML form generation engine\|html.inc.php]]|allows the custom creation of HTML form controls in PHP that can then be included in a RedSea managed template at run-time|
+|[[String helper library\|string.inc.php]]|Some methods for string manipulation, including SQL value escaping
 |[[Debug library\|debug.inc.php]]|Display program flow when debug mode is enabled (the display may not be pretty, but gives you details about what is being executed in the library), and can be configured to provide detailed stack traces when required|
-|[[Database helper library\|db]]|Based on PHP Data Objects, this library tries to make reading and writing to MariaDB and SQLite databases easier, including a "full record" system that allows reading and writing to a single table record, respecting the data structure, and neutralising SQL injections.|
-|**In Alpha:** [[Caching library\|cache]]|Allows the template generation system to bypass rendering of a page, instead loading and displaying a locally pre-rendered file.|
+|[[Database helper library\|db.inc.php]]|Based on PHP Data Objects, this library tries to make reading and writing to MariaDB and SQLite databases easier, including a "full record" system that allows reading and writing to a single table record, respecting the data structure, and neutralising SQL injections.|
+|**In Alpha:** [[Caching library\|cache.inc.php]]|Allows the template generation system to bypass rendering of a page, instead loading and displaying a locally pre-rendered file.|
 |[[Timer library\|timer.inc.php]]|Allows you to time parts of your code execution with 2 static method calls.|
 |[[Stand-alone PHP test suite\|test suites]]|A series of stand-alone test examples that demonstrate what RedSea can do, and work as a live-example reference library. It uses all the methods from all the classes in the RedSea library, and defines if the build is working as expected.|
 
