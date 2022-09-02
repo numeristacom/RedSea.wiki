@@ -19,13 +19,13 @@ This library contains the following elements:
 - Namespace: RedSea
 - File: ``inc/debug.inc.php``
 
-Description of the method or class
+Generates an HTML ``HTML`` input tag, accepting most if not all of the functionality defined [[on the W3CSchools site]](https://www.w3schools.com/tags/tag_input.asp)
 
 ```
 $object = new RedSea\input($inputType);
 ```
 
-### ``public function __construct($inputType);`` public method
+### ``input->__construct($inputType);`` public method
 
 #### Parameters
 
@@ -41,7 +41,7 @@ Uses and requires the HTML common properties trait
 
 #### ``protected $tagAttrArray = array();``
 
-The HTML ``input`` tag requires a specific attribute type to define it's functionality. This array contains the following ``input`` tag specific attribute types:
+The HTML ``input`` tag requires a specific attribute type to define it's functionality. This array contains the following ``input`` tag specific attribute types, which then define how the tag will be rendered, along with the corresponding types of data it will handle.
 
 - ``accept``
 - ``autocomplete``
@@ -73,7 +73,7 @@ The HTML ``input`` tag requires a specific attribute type to define it's functio
 
 #### ``protected $inputTypeArray = array();``
 
-The HTML ``input`` tag requires a specific input types to define what sort of input the tag can handle and how the input tag will be rendered by a browser. This array contains the following ``input`` tag specific types:
+The HTML ``input`` tag requires a specific input types to define what sort of input the tag can handle and how the input tag will be rendered by a browser. This array contains the following ``input`` tag specific types that define how the tag will display:
 
 - ``button``
 - ``checkbox``
@@ -98,3 +98,30 @@ The HTML ``input`` tag requires a specific input types to define what sort of in
 - ``url``
 - ``week``
 
+#### Returns boolean
+
+``true`` on success, ``false`` on error.  In addition, an error will be set in the [[debug class through the debug::err() static method|debug.inc.php]]
+
+### ``input->render()`` public method
+
+Renders the completed HTML code for the ``input`` tag.
+
+#### Parameters
+
+This method takes no parameters.
+
+#### Properties
+
+This method has no properties.
+
+#### Returns string
+
+Returns the string containing the correctly rendered tag.
+
+#### Examples
+
+##### Create a ``button`` type input tag
+
+```
+To be determined
+```
