@@ -172,7 +172,7 @@ if($p == false && debug::$errorFlag) {
 
 ---
 
-## ``template->unset() method
+## ``template->unset()`` method
 
 ### Definition
 
