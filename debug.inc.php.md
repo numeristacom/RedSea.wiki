@@ -1,4 +1,4 @@
-# Include file: inc/debug.inc.php
+# Include file: ``inc/debug.inc.php``
 
 The debug library contains processes to display program flow, debug information and fatal error management.
 
