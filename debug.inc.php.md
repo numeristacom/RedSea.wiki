@@ -1,3 +1,5 @@
+# Include file: inc/debug.inc.php
+
 The debug library contains processes to display program flow, debug information and fatal error management.
 
 It contains static class providing debug reporting services to the RedSea library and is also usable in any custom code that implements the RedSea class library.
