@@ -25,6 +25,8 @@ Description of the method or class
 $object = new RedSea\input($inputType);
 ```
 
+## ``public function __construct($inputType);`` public method
+
 ### Parameters
 
 #### string ``$inputType``
@@ -95,6 +97,8 @@ The HTML ``input`` tag requires a specific input types to define what sort of in
 - ``time``
 - ``url``
 - ``week``
+
+## ``
 
 ### Parameters
 
