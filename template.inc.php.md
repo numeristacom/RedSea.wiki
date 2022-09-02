@@ -172,107 +172,122 @@ if($p == false && debug::$errorFlag) {
 
 ---
 
-## methodName(parameters) method/class
+## ``template->unset() method
 
 ### Definition
 
 - Namespace: RedSea
 - File: ``inc/debug.inc.php``
 
-Description of the method or class
+Unsets a set placeholder, removing it from the internal array.
 
 ```
-Prototype
+template->unset($variableName)
 ```
 
 ### Parameters
 
-#### datatytype ``parameterName``
+#### string ``$variableName``
 
-Description of the parameter
+Unique name of the placeholder to remove.
 
 ### Returns
 
-Datatype
+boolean
 
-Description of response.
+The method will always return ``true``, even if the element to be removed did not exist.
 
 ### Examples
 
-#### Example Name
+#### Removing a placeholder called ``name``
 
 ```
-Code Example
+$tmpl->unset('name');
 ```
 
 ---
 
-## methodName(parameters) method/class
+## template->getElementByID() method
 
 ### Definition
 
 - Namespace: RedSea
 - File: ``inc/debug.inc.php``
 
-Description of the method or class
+Get an HTML div element from a specified HTML file, and return the outer or inner HTML of the corresponding element, for example, extracting a header or footer from a standalone file to be integrated into a loaded template.
+
+If caching is enabled, the method will store the rendered element in the RedSea cache as part of the pre-rendered cached template.
 
 ```
-Prototype
+$return = template->getElementById($elementId, $pathToFileContainingElementID, optional $onlyInnerHTML = false)
 ```
 
 ### Parameters
 
-#### datatytype ``parameterName``
+#### string ``$elementId``
 
-Description of the parameter
+The unique HTML ID of the ``div``tag you want to extract from a specified file.
+
+#### string ``$pathToFileContainingElementID``
+
+Path to the HTML file containing a specific ``div`` element to extract.
+
+#### optional boolean ``$onlyInnerHTML``
+
+Defines if the inner HTML (the code actually in between the specified div tags) is to be extracted, or if the whole tag including the ``div`` is to be extracted. By default, the complete tag and the code it contains will be returned.
 
 ### Returns
 
-Datatype
+String / boolean
 
-Description of response.
+On success, a string containing the matching ``div`` element will be returned. On error it will return ``false``and an error will be set in the [[debug class through the ``debug::err()`` static method|debug.inc.php]]
 
 ### Examples
 
-#### Example Name
+#### Extracting a ``div`` and inserting the result into a placeholder to be used in later template rendering
 
 ```
-Code Example
+$div = $tmpl->getElementById('header', '/foo/bar/header.html', true);
+if($div == false && debug::$errorFlag) {
+   echo debug::getLastError();
+} else {
+   $tmpl->set('headerblock', $div);
+}
 ```
 
 ---
 
-## methodName(parameters) method/class
+## template->render() method
 
 ### Definition
 
 - Namespace: RedSea
 - File: ``inc/debug.inc.php``
 
-Description of the method or class
+Render the HTML template, replacing set placeholder values set by the ``set()`` method and returning the rendered template as a string of HTML.
 
 ```
-Prototype
+$return template->render(optional $clearUnusedPlaceholders = false);
 ```
 
 ### Parameters
 
-#### datatytype ``parameterName``
+#### boolean ``$clearUnusedPlaceholders``
 
-Description of the parameter
+If ``true`` then any unused placeholders , as identified by the placeholder delimiting system will be replaced by a blank string in the template. Default ``false`` and unused placeholders will be left as-is in the rendered source.
 
 ### Returns
 
-Datatype
+String
 
-Description of response.
+Returns a string containing the rendered HTML source with all transformations and specified placeholders set.
 
 ### Examples
 
-#### Example Name
+#### Rendering a template, clearing unused placeholders
 
 ```
-Code Example
+$tmpl->render(true);
 ```
 
 ---
