@@ -50,8 +50,8 @@ The HTML ``input`` tag requires a specific attribute type to define it's functio
 - ``formtarget``
 - ``list``
 - ``tab``
-- ``maxlength
-- ``min
+- ``maxlength``
+- ``min``
 - ``minlength``
 - ``multiple``
 - ``name``
@@ -68,6 +68,17 @@ The HTML ``input`` tag requires a specific attribute type to define it's functio
 
 The HTML ``input`` tag requires a specific input types to define what sort of input the tag can handle and how the input tag will be rendered by a browser. This array contains the following ``input`` tag specific types:
 
+- ````
+- ````
+- ````
+- ````
+- ````
+- ````
+- ````
+- ````
+- ````
+- ````
+- ````
 - ````
 - ````
 
