@@ -2,7 +2,11 @@
 
 The HTML form linked tags can be quite complex, and as such this library contains multiple classes, and one common PHP trait to enable non-inheritance based inclusion of common code into each class.
 
-This library contains the following elements:
+To simplify the class structure, the classes define the specific properties and attributes of each HTML tag, but the properties and attributes that are common across all these form tags will be defined in a specific static class, that will allow the instanciated tag class to be extended with the standard properties and attributes.
+
+In addition, due to the underlying commonality in how HTML tags work, the individual tag classes only contain the tag-specific logic, but will absorb common logic through the ``commonHTMLProperties`` PHP trait
+
+This library contains the following classes:
 - ``input`` class
 - ``label`` class
 - ``select`` class
