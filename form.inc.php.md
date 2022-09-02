@@ -25,11 +25,11 @@ Description of the method or class
 $object = new RedSea\input($inputType);
 ```
 
-## ``public function __construct($inputType);`` public method
+### ``public function __construct($inputType);`` public method
 
-### Parameters
+#### Parameters
 
-#### string ``$inputType``
+##### string ``$inputType``
 
 Defines the type of ``<input>`` tag to generate. The string must match one of the values in the protected ``$inputTypeArray`` property.
 
