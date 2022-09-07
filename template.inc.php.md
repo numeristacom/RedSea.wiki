@@ -1,10 +1,10 @@
-# File ``template.inc.php``
+File ``template.inc.php``
 
 This file defines the core templating management components of the RedSea Class Library
 
 **Namespace**: RedSea
 
-## Class ``template``
+# Class ``template``
 
 The template class is the master object that contains HTML for output.
 
@@ -20,47 +20,47 @@ Note that div ID's must be unique otherwise the lookup will generate errors.
  
 If you include variable placeholders with the same in the template or in any external ressources, when the output is rendered, they will all be replaced with the last value set for that variable placeholder.
 
-### Instanciation
+## Instanciation
 General use:
 
 ```
 $object = new RedSea\template($templatePath;
 ```
 
-### Method list
+## Method list
 
-#### ``__constuct()``
+### ``__constuct()``
 ```
 __constuct($templatePath = null, $variableDelimiter = '*')
 ```
 
 
-##### Parameters
+#### Parameters
 
 - String ``$templatePath``: Path to the HTML template to load into the class. Default: ``null``.
 - String ``$variableDelimiter``: Delimiter for the variable placeholders. Default: ``*``.
 
-##### Return ``bool``
+#### Return ``bool``
 - ``true``on success
 - ``false``on failure. In addition, error details can be obtained by calling the static debug and error handling method ``debug::getLastError()``
 
-#### ``set()``
-##### Prototype
+### ``set()``
+#### Prototype
 ```
 set($variableName, $variableValue=null, $appendValue=false)
 ```
 
 Set a template's placeholder variable.
 
-##### Parameters
+#### Parameters
 - String ``$variableName``: Exact name of the placeholder variable to set.
 - String ``$variableValue``: Value to be set.
 - Boolean ``$appendValue``:
  - If ``false`` the placeholder will set or overwrite any previous value
  - If ``true`` the placeholder will be appended to any previous value.
 
-#### ``get()``
-##### Prototype
+### ``get()``
+#### Prototype
 
 ```
 get($variableName)
@@ -68,15 +68,15 @@ get($variableName)
 
 Get the current value set for a template placeholder.
 
-##### Paramters
+#### Paramters
 - String ``$variableName``: Name of the placeholder value to return
 
-##### Return ``mixed``
+#### Return ``mixed``
 - On success, the value of the specified variable name is returned
 - ``false`` on failure. In addition, error details can be obtained by calling the static debug and error handling method ``debug::getLastError()``
 
-#### ``unset()``
-##### Prototype
+### ``unset()``
+#### Prototype
 ```
 unset($variableName)
 ```
@@ -85,13 +85,13 @@ This method unsets a specified placeholder variable.
 
 Note that after unsetting a set placeholder variable, the corresponding placeholder in the HTML template will be rendered as defined in the source. If you need to mask a placeholder, use the ``set()`` method to set the variable to an empty string or render using the option to render the template, blanking out unused variables.
 
-##### Parameters
+#### Parameters
 - String ``$variableName`` Name of placeholder variable to unset.
 
-##### Return ``bool``
+#### Return ``bool``
 This method always returns true, even if there was no variable to unset.
 
-#### ``getElementById()``
+### ``getElementById()``
 #### Prototype
 ```
 getElementById($elementID, $PathToFileContainingElementID, $onlyInnerHTML=false);
@@ -102,19 +102,19 @@ Get an HTML div element from a specified HTML file, and return the outer or inne
 If caching is enabled, the method will store the rendered element in the RedSea cache as part of the pre-rendered cached template.
 
 
-##### Parameters
+#### Parameters
 
 - String ``$elementId`` The unique HTML ID of the ``div``tag you want to extract from a specified file.
 - string ``$pathToFileContainingElementID`` Path to the HTML file containing a specific ``div`` element to extract.
 - optional boolean ``$onlyInnerHTML`` Defines if the inner HTML (the code actually in between the specified div tags) is to be extracted, or if the whole tag including the ``div`` is to be extracted. By default, the complete tag and the code it contains will be returned.
 
-##### Return ``mixed``
+#### Return ``mixed``
 
 - On success, a string containing the matching ``div`` element will be returned.
 - ``false`` on failure. In addition, error details can be obtained by calling the static debug and error handling method ``debug::getLastError()``
 
-#### ``render()``
-##### Prototype
+### ``render()``
+#### Prototype
 ```
 render($clearUnusedPlaceholders=false);
 ```
@@ -122,13 +122,13 @@ render($clearUnusedPlaceholders=false);
 Render the HTML template, replacing set placeholder values set by the ``set()`` method and returning the rendered template as a string of HTML.
 
 
-##### Parameters
+#### Parameters
 - boolean ``$clearUnusedPlaceholders``:
  - Default ``false`` and unused placeholders will be left as-is in the rendered source.
  - If ``true`` then any unused placeholders, as identified by the placeholder delimiting system will be replaced by a blank string in the template.
 
 
-##### Return ``string``
+#### Return ``string``
 
 Returns a string containing the rendered HTML source with all transformations and specified placeholders set.
  
