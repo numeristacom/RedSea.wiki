@@ -29,7 +29,11 @@ $object = new RedSea\template($templatePath;
 
 ### Method list
 
-#### ``__constuct($templatePath = null, $variableDelimiter = '*')``
+#### ``__constuct()``
+```
+__constuct($templatePath = null, $variableDelimiter = '*')
+```
+
 
 ##### Parameters
 
@@ -40,7 +44,12 @@ $object = new RedSea\template($templatePath;
 - ``true``on success
 - ``false``on failure. In addition, error details can be obtained by calling the static debug and error handling method ``debug::getLastError()``
 
-#### ``set($variableName, $variableValue=null, $appendValue=false)``
+#### ``set()``
+##### Prototype
+```
+set($variableName, $variableValue=null, $appendValue=false)
+```
+
 
 Set a template's placeholder variable.
 
@@ -51,7 +60,13 @@ Set a template's placeholder variable.
  - If ``false`` the placeholder will set or overwrite any previous value
  - If ``true`` the placeholder will be appended to any previous value.
 
-#### ``get($variableName)``
+#### ``get()``
+#### Prototype
+
+```
+get($variableName)
+```
+
 Get the current value set for a template placeholder.
 
 ##### Paramters
