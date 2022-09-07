@@ -60,7 +60,7 @@ Set a template's placeholder variable.
  - If ``true`` the placeholder will be appended to any previous value.
 
 #### ``get()``
-#### Prototype
+##### Prototype
 
 ```
 get($variableName)
@@ -76,7 +76,7 @@ Get the current value set for a template placeholder.
 - ``false`` on failure. In addition, error details can be obtained by calling the static debug and error handling method ``debug::getLastError()``
 
 #### ``unset()``
-#### Prototype
+##### Prototype
 ```
 unset($variableName)
 ```
