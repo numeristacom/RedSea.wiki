@@ -50,7 +50,6 @@ __constuct($templatePath = null, $variableDelimiter = '*')
 set($variableName, $variableValue=null, $appendValue=false)
 ```
 
-
 Set a template's placeholder variable.
 
 ##### Parameters
@@ -76,7 +75,11 @@ Get the current value set for a template placeholder.
 - On success, the value of the specified variable name is returned
 - ``false`` on failure. In addition, error details can be obtained by calling the static debug and error handling method ``debug::getLastError()``
 
-#### unset($variableName)
+#### ``unset()``
+#### Prototype
+```
+unset($variableName)
+```
 
 This method unsets a specified placeholder variable.
 
@@ -88,8 +91,11 @@ Note that after unsetting a set placeholder variable, the corresponding placehol
 ##### Return ``bool``
 This method always returns true, even if there was no variable to unset.
 
-#### ``getElementById($elementID, $PathToFileContainingElementID, $onlyInnerHTML=false)``
-
+#### ``getElementById()``
+#### Prototype
+```
+getElementById($elementID, $PathToFileContainingElementID, $onlyInnerHTML=false);
+```
 
 Get an HTML div element from a specified HTML file, and return the outer or inner HTML of the corresponding element, for example, extracting a header or footer from a standalone file to be integrated into a loaded template.
 
@@ -102,12 +108,16 @@ If caching is enabled, the method will store the rendered element in the RedSea 
 - string ``$pathToFileContainingElementID`` Path to the HTML file containing a specific ``div`` element to extract.
 - optional boolean ``$onlyInnerHTML`` Defines if the inner HTML (the code actually in between the specified div tags) is to be extracted, or if the whole tag including the ``div`` is to be extracted. By default, the complete tag and the code it contains will be returned.
 
-##### Returns ``mixed``
+##### Return ``mixed``
 
 - On success, a string containing the matching ``div`` element will be returned.
 - ``false`` on failure. In addition, error details can be obtained by calling the static debug and error handling method ``debug::getLastError()``
 
-#### ``render($clearUnusedPlaceholders=false)``
+#### ``render()``
+##### Prototype
+```
+render($clearUnusedPlaceholders=false);
+```
 
 Render the HTML template, replacing set placeholder values set by the ``set()`` method and returning the rendered template as a string of HTML.
 
@@ -118,7 +128,7 @@ Render the HTML template, replacing set placeholder values set by the ``set()`` 
  - If ``true`` then any unused placeholders, as identified by the placeholder delimiting system will be replaced by a blank string in the template.
 
 
-##### Returns ``string``
+##### Return ``string``
 
 Returns a string containing the rendered HTML source with all transformations and specified placeholders set.
  
