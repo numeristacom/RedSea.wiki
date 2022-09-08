@@ -98,7 +98,7 @@ Getting a placeholder:
 
 Checking for an error:
 > ```
-> $p = $tmpl->get('NotHere');
+$p = $tmpl->get('NotHere');
 if($p == false && debug::$errorFlag) {
    echo debug::getLastError();
 } else {
@@ -135,7 +135,8 @@ Removing a placeholder called ``name``:
 getElementById(
 	string $elementID, 
 	string $PathToFileContainingElementID,
-	?bool $onlyInnerHTML=false);
+	?bool $onlyInnerHTML=false
+);
 ```
 
 Get an HTML div element from a specified HTML file, and return the outer or inner HTML of the corresponding element, for example, extracting a header or footer from a standalone file to be integrated into a loaded template.
