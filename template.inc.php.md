@@ -20,8 +20,7 @@ Note that div ID's must be unique otherwise the lookup will generate errors.
  
 If you include variable placeholders with the same in the template or in any external ressources, when the output is rendered, they will all be replaced with the last value set for that variable placeholder.
 
-## Instanciation
-General use:
+## Class Prototype
 
 ```
 $object = new RedSea\template($templatePath);
