@@ -29,7 +29,7 @@ $object = new RedSea\template($templatePath;
 
 ## Method list
 
-### ``$object->__constuct()``
+### ``$object->__construct()``
 ```
 __constuct(
 	$templatePath = null,
