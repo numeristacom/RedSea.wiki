@@ -1,5 +1,3 @@
-File ``template.inc.php``
-
 This file defines the core templating management components of the RedSea Class Library
 
 - **Namespace**: RedSea
@@ -47,6 +45,8 @@ __construct(
 - ``true``on success
 - ``false``on failure. In addition, error details can be obtained by calling the static debug and error handling method ``debug::getLastError()``
 
+---
+
 ### ``$object->set()``
 #### Prototype
 ```
@@ -74,6 +74,7 @@ Append a value to an existing placeholder:
 
 ``$templ->set('name', ' ' . $lastName, true);``
 
+---
 ### ``$object->get()``
 #### Prototype
 
@@ -108,6 +109,7 @@ if($p == false && debug::$errorFlag) {
 }
 ```
 
+---
 ### ``$object->unset()``
 #### Prototype
 ```
@@ -131,6 +133,7 @@ Removing a placeholder called ``name``:
 
 ``$tmpl->unset('name');``
 
+---
 ### ``$object->getElementById()``
 #### Prototype
 ```
@@ -168,6 +171,7 @@ if($div == false && debug::$errorFlag) {
 }
 ```
 
+---
 ### ``$object->render()``
 #### Prototype
 
