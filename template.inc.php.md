@@ -68,10 +68,12 @@ Set a template's placeholder variable.
 
 #### Examples
 Set or overwrite a placeholder value:
->``$templ->set('name', $firstName);``
+
+``$templ->set('name', $firstName);``
 
 Append a value to an existing placeholder:
-> ``$templ->set('name', ' ' . $lastName, true);``
+
+``$templ->set('name', ' ' . $lastName, true);``
 
 ### ``$object->get()``
 #### Prototype
@@ -94,11 +96,12 @@ Get the current value set for a template placeholder.
 #### Examples
 Getting a placeholder:
 
-> ``$p = $tmpl->get('name');``
+``$p = $tmpl->get('name');``
 
 Checking for an error:
 
-> ```$p = $tmpl->get('NotHere');
+```
+$p = $tmpl->get('NotHere');
 if($p == false && debug::$errorFlag) {
    echo debug::getLastError();
 } else {
@@ -127,7 +130,7 @@ This method always returns true, even if there was no variable to unset.
 #### Examples
 Removing a placeholder called ``name``:
 
-> ``$tmpl->unset('name');``
+``$tmpl->unset('name');``
 
 ### ``$object->getElementById()``
 #### Prototype
@@ -135,8 +138,7 @@ Removing a placeholder called ``name``:
 getElementById(
 	string $elementID, 
 	string $PathToFileContainingElementID,
-	?bool $onlyInnerHTML=false
-);
+	?bool $onlyInnerHTML=false);
 ```
 
 Get an HTML div element from a specified HTML file, and return the outer or inner HTML of the corresponding element, for example, extracting a header or footer from a standalone file to be integrated into a loaded template.
@@ -158,15 +160,18 @@ If caching is enabled, the method will store the rendered element in the RedSea 
 #### Examples
 Extracting a ``div`` and inserting the result into a placeholder to be used in later template rendering:
 
-> ```$div = $tmpl->getElementById('header', '/foo/bar/header.html', true);
+```
+$div = $tmpl->getElementById('header', '/foo/bar/header.html', true);
 if($div == false && debug::$errorFlag) {
    echo debug::getLastError();
 } else {
    $tmpl->set('headerblock', $div);
-}````
+}
+```
 
 ### ``$object->render()``
 #### Prototype
+
 ```
 render(
 	?bool $clearUnusedPlaceholders=false
