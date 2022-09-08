@@ -97,8 +97,8 @@ Getting a placeholder:
 > ``$p = $tmpl->get('name');``
 
 Checking for an error:
-> ```
-$p = $tmpl->get('NotHere');
+
+> ```$p = $tmpl->get('NotHere');
 if($p == false && debug::$errorFlag) {
    echo debug::getLastError();
 } else {
