@@ -24,7 +24,7 @@ If you include variable placeholders with the same in the template or in any ext
 General use:
 
 ```
-$object = new RedSea\template($templatePath;
+$object = new RedSea\template($templatePath);
 ```
 
 ## Method list
