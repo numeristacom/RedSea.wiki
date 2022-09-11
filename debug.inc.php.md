@@ -26,7 +26,7 @@ Contains the class debug level:
 - 1: Program flow and message output of ``debug::err()`` methods are displayed to screen
 - 2: Debug level 1 + dump of all optional extra mixed values (strings or arrays) displayed to screen.
 
-#### ``RedSea\debug::$lastErrorMessage = null;``
+#### ``RedSea\debug::$lastErrorMessage = null``
 
 Contains the last error message that was stored in the class. When set via the ``debug::setErrorMessage()`` method, the ``$errorFlag`` property will be reset to ``true``. When returned and cleared by the ``debug::getLastError()`` method, the value is cleared and the ``$errorFlag``property will be reset to ``false``.
 
