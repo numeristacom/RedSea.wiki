@@ -631,29 +631,6 @@ singleLineTagRender (
 
 #### Return values
 - String: Rendered single line HTML tag.
-
----
-
-
-
-
-
-### ``()``
-
-#### Prototype
-```
-
-```
- 
-#### Parameters 
-- 
-
-#### Return values
-- Boolean ``true`` on success.
-As a constructor, the object itself will be returned.
-
-- Boolean ``false`` on failure. In addition, error details can be obtained by calling the static debug and error handling method ``debug::getLastError()``
-
 ---
 
 # About
