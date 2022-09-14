@@ -4,8 +4,6 @@ RedSea static string manupulation functions, usable by anyone, not just internal
 
 # Class ``str``
 
-- Uses: **``commonHtmlProperties``**
-
 ## Static Methods
 
 ### ``sqlString()``
