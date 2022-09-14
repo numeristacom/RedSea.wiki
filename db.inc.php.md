@@ -1,5 +1,3 @@
-File ``db.inc.php``
-
 This file defines MariaDB/MySQL and SQLite PDO helper methods. These are based on the PHP PDO library. You can "roll your own" with RedSea and PDO (or whatever other DB you choose) - the aim of this library was to encapsulate some of the verbosity of PDO, integrate the RedSea debug library, and add some features to allow manupulation of full single table records in an object that validates the expected data types against the database table rather than defining your own queries.
 
 - **Namespace**: RedSea
