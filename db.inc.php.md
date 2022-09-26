@@ -1,373 +1,265 @@
-This file defines MariaDB/MySQL and SQLite PDO helper methods. These are based on the PHP PDO library. You can "roll your own" with RedSea and PDO (or whatever other DB you choose) - the aim of this library was to encapsulate some of the verbosity of PDO, integrate the RedSea debug library, and add some features to allow manupulation of full single table records in an object that validates the expected data types against the database table rather than defining your own queries.
+# `namespace RedSea`
 
-- **Namespace**: RedSea
+This file defines some basic DB libraries.
 
-- **Uses**: PDO
+ * **Author:** Daniel Page <daniel@danielpage.com>
+ * **Copyright:** Copyright (c) 2021, Daniel Page
+ * **License:** Licensed under the EUPL v1.2 - https://joinup.ec.europa.eu/collection/eupl/eupl-text-eupl-12
 
+     <p>
 
+     The MySQL classes don't add much visible differences to stock MySQL PDO php functions, but they do add
 
-# Class ``rdsb``
+     debug services to the objects that can be activated on demand along with error notification in line with
 
-RedSea Database helper class. Based on PDO, this class simplifies connections to SQLite and MariaDB, and provides methods to execute direct SQL queries without returning a result, return a result set for parsing, and can return the current PDO connection as a standalone object so it can be used outside the class.
+     the other classes in RedSea.
 
-## Class Prototype
+     <p>
 
-```
-$object = new RedSea\rsdb(
-	string $dbtype,
-	string $dbname,
-	string $host=null,
-	string $username=null,
-	string $password=null,
-	?int $port=3306
-);
-```
+# `class rsdb`
 
-## Properties
+RedSea Database helper class. Based on PDO, this class simplifies connections to SQLite, and provides methods to execute direct SQL queries without returning a result, return a result set for parsing, and can return the current PDO connection as a standalone object.
 
-### ``public $insertId = null;``
-The ID of the last insert id taken from an insert query.
+## `protected $DSN = null`
 
-### ```public $selectedDbType = null;```
-Contains the selected database type as taken from the PDO Data Source Name. It can be used to identify if the object is working on a MariaDB or an SQLite database.
-
-## Method list
-
-### ``$object->__construct()``
-#### Prototype
-```
-__construct(
-	string $dbtype,
-	string $dbname,
-	?string $host=null,
-	?string $username=null,
-	?string $password=null,
-	?int $port=3306
-)
-```
+Contains the DSN connection string
 
 
-#### Parameters
+## `protected $dbConnection = null`
 
-- String ``$dbtype``: Database type to connect to: mariadb or sqlite.
-
-- String ``$dbname``: Name of the data base to open. For an SQLite database, it wil be the path and name of the SQLite database file.
-
-- String ``$host``: Hostname or IP address of the database server to connect to. Not required for SQLite database.
-
-- String ``$username``: Username credential for the database. Not required for SQLite database.
-
-- String ``$password``: Password credential for the database. Not required for SQLite database.
-
-- Int ``$port``: If not specified, the MariaDB default port 3306 will be used, but can be specified to any other number.
+Contains the database connection object
 
 
-#### Return values
-The constructor does not return a value. A fatal error will be raised on error.
+## `public $insertId = null`
 
----
+Contains the last inserted id that is updated after a query that adds a record into a table with an auto-number primary key
 
-### ``execute()``
+## `public $affectedRecords = null`
+
+Contains the number of affected records
+
+## `public $selectedDbType = null`
+
+Contains the database type as used when creating the DSN, used by other classes to adapt to database differences between MariaDB and SQLite.
+
+ * **Type:** `string` — 
+
+## `public function __construct($dbtype, $dbname, $host=null, $username=null, $password=null, $port=3306)`
+
+Opens a connection to MariaDB or SQLite
+
+ * **Parameters:**
+   * `$dbtype` — `string` — Database type to connect to: mariadb or sqlite
+   * `$dbname` — `string` — Name of the data base to open. For an SQLite database, it will
+
+     be the path and name of the SQLite database file.
+   * `$host` — `string` — Hostname or IP address of the database server to connect to. Not required for SQLite database.
+   * `$username` — `string` — Username credential for the database. Not required for SQLite database.
+   * `$password` — `string` — Password credential for the database. Not required for SQLite database.
+   * `$port` — `int` — If not specified, the MariaDB default port 3306 will be used, but can be specified to any other number.
+ * **Returns:** `void` — In case of error, the method will raise a fatal error to output.
+
+## `public function execute($sql)`
+
 Executes a single query on the database that does not return a result object.
 
-#### Prototype
-```
-execute (
-	string $sql
-)
-```
+ * **Parameters:** `$sql` — `string` — SQL query to execute.
+ * **Returns:** `bool` — TRUE on success, FALSE on failure.
 
-#### Parameters
-- String ``$sql``: SQL query to execute.
+     In case of error, in addition to the above:
 
-#### Return values
+     - The method itself will return FALSE
 
-- ``true``on success. In addition:
- -  The number of records affected by the query can be read through the public property ``$affectedRecords``.
- -  If the query inserted a record into a table with an autonumber primary key, that, that autonumber can be read through the public property ``$insertId``.
+     - The object's $errorFlag flag will be set to TRUE
 
-- ``false``on failure. In addition:
- - ``RedSea\debug::$errorFlag`` will be set to ``true``.
- - You can get the stored error message with the ``debug::getLastError()`` static method.
+     - Error details can be obtained by calling the object's getLastError() method.
 
----  
+     On success, the system will set the parameters affected Records and lastInsertID
 
-### ``query()``
+## `public function query($sql)`
+
 Runs a query on the database that returns a result set.
 
-#### Prototype
-```
-query (
-	string $sql
-)
-```
+ * **Parameters:** `$sql` — `string` — 
+ * **Returns:** `false|object` — On success, an SQLite result set is returned, otherwise FALSE. 
 
-#### Parameters
-- String ``$sql``: SQL query to execute.
+     In case of error, in addition to the above:
 
-#### Return values
+     - The method itself will return FALSE
 
--  `On success, a PDO result will be returned.
+     - The object's $errorFlag flag will be set to TRUE
 
-- ``false``on failure. In addition:
- - ``RedSea\debug::$errorFlag`` will be set to ``true``.
- - You can get the stored error message with the ``debug::getLastError()`` static method.
+     - Error details can be obtained by calling the object's getLastError() method.
 
----
+## `public function getDBConnection()`
 
-# Class ``recordset``
+Return the currently opened DB connection as an object.
 
-This is wrapper for result sets, notably coming from the ``rsdb`` class ``query()``method, allowing consistant error reporting through the debug class, allows counting the number of results returned in a query result and avoids script overloading when working on a large result set by returning data record by record.
+ * **Returns:** `PDO` — connection object
 
-## Class Prototype
-```
-$object = new RedSea\recordset(
- object $dbResult
-)
-```
+# `class recordset`
 
-## Properties
+wrapper for result sets, including consistant error reporting through the debug class, allows counting the number of results returned in a query result and avoids script overloading when working on a large result set by returning data record by record.
 
-### ``public $end = false;``
-Defines if the recordset has reached the final returned record.
+## `public $end = false`
 
-## Methods 
+If TRUE, the recordset has reached the end.
 
-### ``__construct()``
+## `public function __construct($dbResult=null)`
 
-#### Prototype
-```
-__construct(
-	object $dbResult
-)
-```
+Set a local object for procesing by passing an SQLite result set to the class.
 
-#### Parameters
-- object ``$dbResult`` PDO result object from a query.
+ * **Parameters:** `$sqliteObject` — `object` — SQLIte result object
+ * **Returns:** `mixed|bool` — Ifsuccessful, the method will return TRUE, otherwise FALSE.
 
-#### Return value
-- ``true``on success.
+     In case of error, in addition to the above:
 
-- ``false``on failure. In addition:
- - ``RedSea\debug::$errorFlag`` will be set to ``true``.
- - You can get the stored error message with the ``debug::getLastError()`` static method.
+     - The method itself will return FALSE
 
----
+     - The object's $errorFlag property will be set to TRUE
 
-### ``fetchArray()``
-Controls how the next row of the result set be returned to the caller.
+     - Error details can be obtained by calling the object's getLastError() method.
 
-#### Prototype
-```
-fetchArray(
-	?const $recordType=PDO::FETCH_ASSOC
-)
-```
+## `public function fetchArray($recordType=PDO::FETCH_ASSOC)`
 
-#### Parameters
-- Optional constant ``$recordType``: Default ``PDO::FETCH_ASSOC``. This value must be one of either ``PDO::FETCH_ASSOC``, ``PDO::FETCH_NUM``, or ``PDO::FETCH_BOTH``.
- - ``PDO::FETCH_ASSOC``: returns an array indexed by column name as returned in the corresponding result set.
- - ``PDO::FETCH_NUM``: returns an array indexed by column number as returned in the corresponding result set, starting at column 0.
- - ``PDO::FETCH_BOTH``: returns an array indexed by both column name and number as returned in the corresponding result set, starting at column 0
+Controls how the next row of the result set be returned to the caller
 
-#### Return values:
-- On success, array containing the contents of the current record
+ * **Parameters:** `$recordType` — `mixed|null` — Default MYSQLI_ASSOC.
 
-- On error, ``false``. In addition:
- - ``RedSea\debug::$errorFlag`` will be set to ``true``.
- - You can get the stored error message with the ``debug::getLastError()`` static method.
+     This value must be one of either PDO::FETCH_ASSOC, PDO::FETCH_NUM, or PDO::FETCH_BOTH.
 
----
+     - SQLITE3_ASSOC: returns an array indexed by column name as returned in the corresponding result set
 
-### ``recordCount()``
-Return the record count from a PDO result set.
+     - SQLITE3_NUM: returns an array indexed by column number as returned in the corresponding result set, starting at column 0
 
-#### Prototype
-```
-recordCount()
-```
+     - SQLITE3_BOTH: returns an array indexed by both column name and number as returned in the corresponding result set, starting at column 0
+ * **Returns:** `array` — Contents of the current record or false if there is nothing to return.
 
-#### Return values
-- On success, the integer number of records queried.
+     In case of error, in addition to the above:
 
-- False if no records are returned.
+     - The method itself will return FALSE
 
----
+     - The object's $errorFlag property will be set to TRUE
 
-# Class ``singleRecordCommon``
-Class that contains the common data and methods for full single record operations.
+     - Error details can be obtained by calling the object's getLastError() method.
 
-Single Record Operations are defined as full record inserts, or full record updates to a specific table, generally based of form entered data.
+## `public function recordCount()`
 
-This class requires a pre-opened RS DB object and the name of the table to describe as parameters to the constructor.
+Return the record count from a PDO result set
 
-Note: Your table may have a unique fields. This class does not manage these. It will only manage data types, primary key auto increment and not null.
+ * **Returns:** `mixed` — False if no records, otherwise the integer number of records queried.
 
-## Methods
+# `class singleRecordCommon`
 
-### ``__construct()``
+Class that contains the common data and methods for full single record operations. Single Record Operations are defined as full record inserts, or full record updates to a specific table, generally based of form entered data. This class requires a pre-opened RS DB object and the name of the table to describe as parameters to the constructor. Note: Your table may have a unique fields. This class does not manage these. It will only manage data types, pk ai and not null
 
-#### Prototype
-```
-```
+## `public function __construct($cnx, $tableName)`
 
-#### Parameters
+Class constructor.
 
-#### Return values
+ * **Parameters:**
+   * `$cnx` — `mixed` — RS DB database connection
+   * `$tableName` — `string` — Name of the table accessible through the connection to describe and work on.
+ * **Returns:** `void` — 
 
--- 
+## `protected function describeTable($table)`
 
-### ``describeTable()``
+Describe the structure of a database table, and load it into the tableStructure array, including field names, values, auto increment, primary key and not null flags.
 
-#### Prototype
-```
-```
+ * **Parameters:** `$table` — `mixed` — Table to describe
+ * **Returns:** `bool|void` — 
 
-#### Parameters
+## `private function sqliteNotnull($result)`
 
-#### Return values
+Takes the notnull field from the pragma table_info command from sqlite and returns the expected not null value
 
--- 
+ * **Parameters:** `$result` — `mixed` — notnull value (0 or 1)
+ * **Returns:** `string` — YES if null is allowed, NO if not.
 
-### ``getField()``
+## `private function sqlitePk($result)`
 
-#### Prototype
-```
-```
+Takes the PK field and checks if it's set to 1 (PK) or not.
 
-#### Parameters
+## `private function returnPrimitiveDataType($typeRecord)`
 
-#### Return values
+Return a MariaDB field's primitive data type (string or number) for a given field's set data type. These data types are taken from https://mariadb.com/kb/en/data-types/ valid as of 10.3 Known numerical values will be returned as numerical, all others will be returned as text. Dates will be considered text types.
 
--- 
+ * **Parameters:** `$fieldDataType` — `mixed` — Database data type to check
+ * **Returns:** `int` — 1 for numerical type, 0 for everything else (text, dates, spatial)
 
-### ``escapeQuoteValueByType()``
+## `private function returnSqlitePrimitiveDataType($typeRecord)`
 
-#### Prototype
-```
-```
+Return an SQLite field's primitive data type (string or number) for a given field's set data type. This library expects STRICT tables, where the value actually does match the column's data type. - or at least where the table users respect these types. These data types are taken from https://www.sqlite.org/datatype3.html valid as of 3 Known numerical values will be returned as numerical, all others will be returned as text. Dates will be considered text types. BLOB's are undefined... but will best be considered text, and insert hex strings into them rather than raw binary!
 
-#### Parameters
+ * **Parameters:** `$fieldDataType` — `mixed` — Database data type to check
+ * **Returns:** `int` — 1 for numerical type, 0 for everything else (text, dates, spatial)
 
-#### Return values
+## `private function isAutoIncrement($extraData)`
 
--- 
+Check if the Extra column contains an auto_increment modifier
 
-### ``setField()``
+ * **Parameters:** `$extraData` — `mixed` — Value from the Extra column from a show columns from table statement
+ * **Returns:** `bool` — True if the field contains an auto_increment modifier, otherwise False.
 
-#### Prototype
-```
-```
+## `public function getField($fieldName)`
 
-#### Parameters
+Get the value from a loaded record if the field exists. Note 1) MySQL/MariaDB could have case sensitive field names, so you MUST match the case of the loaded field names or the method will raise a fatal error. Note 2) This method will return the data as it is stored in the database, unescaped.
 
-#### Return values
+ * **Parameters:** `$fieldName` — `string` — Case sensitive name of the loaded field containing the value you want to return
 
--- 
+## `protected function escapeQuoteValueByType($field, $value)`
 
-### ``failIfTableStructureNotLoaded()``
+Escape and quote a value for a specific field according to it's type
 
-#### Prototype
-```
-```
+ * **Parameters:**
+   * `$field` — `mixed` — Name of the field to check
+   * `$value` — `mixed` — Value of the field that may need escaping
+ * **Returns:** `mixed` — If the expected type is numerical, then the value will be returned as is. If it is a string, it will be quoted and escaped.
 
-#### Parameters
+## `public function setField($fieldName, $fieldValue)`
 
-#### Return values
+Sets the value of the field of a loaded record for UPDATE, as long as it does not conflict with the loaded where list or auto_increment primary key. Text values set here will not be escaped at this level (this is done when the update method is called.) Note 1) MySQL/MariaDB could have case sensitive field names, so you MUST match the case of the loaded field names or the method will return a fatal error. Note 2) This method will set the data as it is provided, but escaping will only happen on update or insert for text values Note 3) The method will raise a fatal error if you attempt to: - Update the primary key value (if a primary key is present) - Update values that are set in the WHERE clause, as these are needed to identify the correct record to update - Set a value that does not match the field's type (numerical or text)
 
--- 
+ * **Parameters:**
+   * `$fieldName` — `mixed` — 
+   * `$fieldValue` — `mixed` — 
+ * **Returns:** `void` — 
 
-# Class ``recordReadUpdate extends singleRecordCommon``
+## `public function failIfTableStructureNotLoaded()`
 
-Loads a known record from the database, and makes it available for reading, field by field, but also allows for updating those loaded fields which can then be written back to the database with the new values.
+Check if there is a table described and loaded into the class, and fail with a fatal error if not.
 
-Note that if the record is read from a table with a Primary Key, then all the fields can be updated except the Primary Key as it allows for atomic updating with only one identification key.
+# `class recordReadUpdate extends singleRecordCommon`
 
-If the record does not have a Primary Key, then the update will need to be based from the WHERE conditions used to read that unique record, and those fields will not be updatable.
+Loads a known record from the database, and makes it available for reading, field by field, but also allows for updating those loaded fields which can then be written back to the database. with the new values. Note that if the record is read from a table with a Primary Key, then all the fields can be updated except the Primary Key as it allows for atomic updating with only one identification key. If the record does not have a Primary Key, then the update will need to be based from the WHERE conditions used to read that unique record, and those fields will not be updatable.
 
-## Methods
+## `public function addWhere($field, $whereValue)`
 
-### ``__construct()``
+Generate "field = value" pairs to be used in an SQL "where" clause. The field must exist, and the value must match the field's datatype. Strings sent will be automatically sql escapaed.
 
-#### Prototype
-```
-```
+ * **Parameters:**
+   * `$field` — `mixed` — Field to be used as a condition in a where clause
+   * `$whereValue` — `mixed` — Value linked to the field in the where clause. Text data will be escaped automatically.
+ * **Returns:** `void` — Method will generate a fatal error if you try to set a where clause on a non existing field or use the incorrect data type.
 
-#### Parameters
+## `public function loadOneRecord()`
 
-#### Return values
+Read a record from the database, taking the filter conditions into account that have been set through the addWhere method, if any. If the query does not return EXACTLY one record from the system, there will be a fatal error: The method does not force a limit 1, as if more than one record is returned, you have no guarantee that you are working on the correct record, and so the method will error out if your where conditions are not sufficiently precise, and if you have zero records, then you have nothing to do and there is a problem with your query or your database table.
 
--- 
+ * **Returns:** `void` — 
 
-### ``addWhere()``
+## `public function updateRecord()`
 
-#### Prototype
-```
-```
+Take the field values from the tableStructure array and update the values in the database, either from the PK or from the where condition.
 
-#### Parameters
+ * **Returns:** `void` — 
 
-#### Return values
-
--- 
-
-### ``loadOneRecord()``
-
-#### Prototype
-```
-```
-
-#### Parameters
-
-#### Return values
-
--- 
-
-### ``updateRecord()``
-
-#### Prototype
-```
-```
-
-#### Parameters
-
-#### Return values
-
--- 
-
-
-# Class ``recordNew extends singleRecordCommon``
+# `class recordNew extends singleRecordCommon`
 
 Inserts a new record into the loaded table, that must respect the table's data format.
 
-### ``__construct()``
+## `public function insertNewRecord()`
 
-#### Prototype
-```
-```
+Insert a new record into the loaded table with data added via the setField method. Data will be checked against the expected data type from the table, and returned escaped and quoted to build the insert query. If the class has identified a Primary Key Auto Increment, then this field will be automatically ignored as the DB will auto-fill it
 
-#### Parameters
-
-#### Return values
-
--- 
-
-### ``insertNewRecord()``
-
-#### Prototype
-```
-```
-
-#### Parameters
-
-#### Return values
-
--- 
-
-# About
-
-Author: Daniel Page
-
-Copyright (c) 2022, Daniel Page
-
-[Licensed under the EUPL v1.2](https://joinup.ec.europa.eu/collection/eupl/eupl-text-eupl-12)****
+ * **Returns:** `mixed` — ID of the inserted auto-increment record if available.
