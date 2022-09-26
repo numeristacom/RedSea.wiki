@@ -1,5 +1,3 @@
-timer.inc.php
-
 # `class timer`
 
 
