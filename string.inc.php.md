@@ -1,169 +1,102 @@
+# `namespace RedSea`
+
 RedSea static string manupulation functions, usable by anyone, not just internally by RedSea.
 
-- **Namespace**: RedSea
+ * **Author:** Daniel Page <daniel@danielpage.com>
+ * **Copyright:** Copyright (c) 2021, Daniel Page
+ * **License:** Licensed under the EUPL v1.2 - https://joinup.ec.europa.eu/collection/eupl/eupl-text-eupl-12
 
-# Class ``str``
+# `class str`
 
-## Static Methods
+Static string helper class & db functions
 
-### ``sqlString()``
-Check that provided value is numerical or boolean for use in an SQL query, and replace by null if not. Apostrophes will be automatically escaped.
+## `public static function sqlString($stringToEscape)`
 
-#### Prototype
-```
-RedSea\str::sqlString(
-	string $stringToEscape
-)
-```
- 
-#### Parameters 
-- String ``$stringToEscape`` Data to be used in an SQL statement that requires escaping.
+Escape text string for use in an SQL query by replacing single quotes by double quotes.
 
-#### Return values
-- SQL quoted string.
+ * **Parameters:** `$stringToEscape` — `string` — String containing data to be used in an SQL statement
+ * **Returns:** `string` — SQL quoted string.
 
----
+## `public static function sqlNumber($num)`
 
-### ``sqlNumber()``
-Check that provided value is numerical or boolean for use in an SQL query, and replace by null if not. This avoids SQL injection of string values into fields that are expecting numerical data.
+Check that provided value is numerical or boolean for use in an SQL query, and replace by null if not
 
-#### Prototype
-```
-RedSea::str::sqlNumber(
-	numeric $num
-)
-```
- 
-#### Parameters 
-- Numeric ``$num``: Number to validate. 
+ * **Parameters:** `$num` — `numeric` — Number data to be used in an SQL statement
+ * **Returns:** `string` — Number if numerical, or null if not.
 
-#### Return values
-- If the value evaluates to numerical, the value will be returned.
+## `public static function neutraliseHTTPInjection($str, $replaceWith=null)`
 
-- If the value does not evaluate to numerical, it ``null`` will be returned.
+Remove URL specific characters (: / \ @ ) from a string to avoid HTTP string injection
 
----
-### ``neutraliseHTTPInjection()``
-Remove URL specific characters ( ``:``, ``/``,  ``\``, ``@`` ) from a string to avoid HTTP string injection
+ * **Parameters:**
+   * `$str` — `string` — String to clean
+   * `string` — $replaceWith replace HTTP specific characters from a string with the provided value. By default: null and matching characters will be removed.
+ * **Returns:** `string` — Cleaned string
 
-#### Prototype
-```
-RedSea\str::neutraliseHTTPInjection (
-	string $str,
-	?string $replaceWith = null
-)
-```
+## `static function left($str, $len = 0)`
 
-#### Parameters 
-- String ``$str``: String to clean.
+Get a specific number of characters from the left side of a string.
 
-- Optional string ``$replaceWith``: Replace matching HTTP specific characters from a string with the provided value. By default the value is ``null`` and matching characters will simply be removed from the string.
+ * **Parameters:**
+   * `$str` — `string` — Source string
+   * `$len` — `string` — Number of characters to return from the left of the string
+ * **Returns:** `bool|string` — On success, returns the specified left part of the string
 
-#### Return values
-- String with HTTP specific elements removed.
+     On error, returns false.
 
----
-### ``left()``
+## `static function right($str="", $len="")`
 
-#### Prototype
-```
-RedSea\str::left (
-	string $str,
-	int $len
-)	
-```
- 
-#### Parameters 
-- String ``$str``: Source string.
-
-- Integer ``$len``: Number of characters to return from the left of the string.
-
-#### Return values
-- On success: Returns the specified left part of the string.
-
-- On error: Returns ``false``.
-
----
-
-### ``right()``
 Get a specific number of characters from the right side of a string (starting from the end).
 
-#### Prototype
-```
-RedSea\str::right (
-	string $str,
-	int $len
-)	
-```
- 
-#### Parameters 
-- String ``$str``: Source string.
+ * **Parameters:**
+   * `$str` — `string` — Source string
+   * `$len` — `string` — Number of characters to return from the right of the string
+ * **Returns:** `bool|string` — On success, returns the specified right part of the string
 
-- Integer ``$len``: Number of characters to return from the right of the string.
+     On error, returns false.
 
-#### Return values
-- On success: Returns the specified right part of the string.
+     In case of error, in addition to the above:
 
-- On error: Returns ``false``.
+     - The method itself will return FALSE
 
----
+     - The object's $errorFlag flag will be set to TRUE
 
-### ``isGet()``
-Check if a value exists in the ``$_GET`` superglobal array, and optionally if it is a numerical value.
+     - Error details can be obtained by calling the object's getLastError() method.
 
-#### Prototype
-```
-RedSea\str::isGet (
-	string $variableName,
-	?bool $checkNumeric = false
-)	
-```
- 
-#### Parameters 
-- String ``$variableName``: Name of the GET variable to check.
+## `static function mid($str, $start, $len)`
 
-- Bool ``$checkNumeric``: If true, check if the supplied value is numerical. Default: ``false``.
+Get a specific number of characters from the center of a string. Is here for coherency. with the left() and right() methods. This is a skeleton for the substr() standard function.
 
-#### Return values
-- If the parameter ``$checkNumeric`` is ``false``:
- - ``true``if the variable is set.
- - ``false``if the variable is not set.
-- If the parameter ``$checkNumeric``is ``true``:
- - ``true`` if the variable is set AND contains numeric data.
- - ``false`` otherwise.
----
+ * **Parameters:**
+   * `$str` — `string` — Source string
+   * `$start` — `string` — Position in the string to start reading from
+   * `$len` — `string` — Number of characters to return from the start position
+ * **Returns:** `bool|string` — On success, returns the specified left part of the string
 
+     On error, returns false.
 
-### ``isPost()``
-Check if a value exists in the ``$_POST`` superglobal array, and optionally if it is a numerical value.
+     In case of error, in addition to the above:
 
-#### Prototype
-```
-RedSea\str::isPost (
-	string $variableName,
-	?bool $checkNumeric = false
-)	
-```
- 
-#### Parameters 
-- String ``$variableName``: Name of the POST variable to check.
+     - The method itself will return FALSE
 
-- Bool ``$checkNumeric``: If true, check if the supplied value is numerical. Default: ``false``.
+     - The object's $errorFlag flag will be set to TRUE
 
-#### Return values
-- If the parameter ``$checkNumeric`` is ``false``:
- - ``true``if the variable is set.
- - ``false``if the variable is not set.
-- If the parameter ``$checkNumeric``is ``true``:
- - ``true`` if the variable is set AND contains numeric data.
- - ``false`` otherwise.
+     - Error details can be obtained by calling the object's getLastError() method.
 
----
+## `static function isGet($variableName, $checkNumeric=false)`
 
-# About
+Check if a GET value exists and optionally if it is a numerical value.
 
-Author: Daniel Page
+ * **Parameters:**
+   * `$variableName` — `string` — Name of the GET variable to check.
+   * `$checkNumeric` — `bool` — If true, check if the supplied value is numerical. Default: False
+ * **Returns:** `bool` — True if the variable is set and optionaly is also numerical if requested, otherwise false.
 
-Copyright (c) 2022, Daniel Page
+## `static function isPost($variableName, $checkNumeric=false)`
 
-[Licensed under the EUPL v1.2](https://joinup.ec.europa.eu/collection/eupl/eupl-text-eupl-12)
+Check if a POST value exists and optionally if it is a numerical value.
+
+ * **Parameters:**
+   * `$variableName` — `string` — Name of the GET variable to check.
+   * `$checkNumeric` — `bool` — If true, check if the supplied value is numerical. Default: False
+ * **Returns:** `bool` — True if the variable is set and optionaly is also numerical if requested, otherwise false.
