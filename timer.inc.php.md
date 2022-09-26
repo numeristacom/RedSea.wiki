@@ -1,18 +1,22 @@
-# File ``inc/timer.inc.php``
+timer.inc.php
 
-This file contains a series of static methods to manage timing counters that can be used to time parts of your code execution, based of the PHP ``microtime()`` function.
-
-- Namespace: ``RedSea``
-- File Path: ``inc/timer.inc.php``
-
-## ``timer`` class
-
-The ``timer`` class defines 3 static methods:
-
-|Static method|Description|
-|------|-----------|
-|``RedSea\timer::startTimer()``|Logs the system time when the method was called|
-|``RedSea\timer::getElapsedTime()``|Returns the current different in microseconds from when ``startTimer()`` was called|
-|``RedSea\timer::stopTimer()``|Returns the time in microseconds from when ``startTimer()`` was called, and resets the static timer properties|
+# `class timer`
 
 
+## `static function startTimer()`
+
+Start a timer, storing the current time in the $dbgTimer property in the class.
+
+ * **Returns:** `void` — 
+
+## `public static function getElapsedTime()`
+
+Get current runtime in microseconds, without resetting the timer
+
+ * **Returns:** `bool|int` — Timer value in microseconds or FALSE if timer was not started.
+
+## `public static function stopTimer()`
+
+Reset the timer and return elapsed time based on a start time set in the $dbgTimer property.
+
+ * **Returns:** `number` — Number of microseconds since the startTimer method was called, or FALSE if the timer was not set.
