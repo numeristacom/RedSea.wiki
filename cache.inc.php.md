@@ -31,7 +31,7 @@ Stores HTML template data set by the constructor. This is what will end up being
 
 Stores the value used to encapsulate template variables.
 
-## `__construct()``
+## `__construct()`
 
 Class constructor that is set with an HTML template to load and process.
 
