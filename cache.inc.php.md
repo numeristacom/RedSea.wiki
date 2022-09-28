@@ -31,9 +31,11 @@ Stores HTML template data set by the constructor. This is what will end up being
 
 Stores the value used to encapsulate template variables.
 
-## `function __construct($TemplatePath = null, $variableDelimiter = '*')`
+## `__construct()``
 
 Class constructor that is set with an HTML template to load and process.
+
+`__construct($TemplatePath = null, $variableDelimiter = '*')`
 
  * **Parameters:**
    * `$TemplatePath` — `string` — Path to the HTML template file that will be used by the class for output.
@@ -54,9 +56,11 @@ Class constructor that is set with an HTML template to load and process.
 
      - Error details can be obtained by calling the object's getLastError() method.
 
-## `public function set($variableName, $variableValue=null, $appendValue=false)`
+## `set()`
 
 Set a template's placeholder variable.
+
+`public function set($variableName, $variableValue=null, $appendValue=false)`
 
  * **Parameters:**
    * `$variableName` — `string` — Exact name of the placeholder variable to set.
@@ -65,26 +69,32 @@ Set a template's placeholder variable.
 
      variable value. If TRUE, the new value will be appended to the current placeholder value
 
-## `public function get($variableName)`
+## `get()`
 
-Get the current value set for a template placeholder variable
+Get the current value set for a template placeholder variable.
+
+`public function get($variableName)`
 
  * **Parameters:** `$variableName` — `string` — Name of the placeholder to return
  * **Returns:** `mixed` — current value of the placeholder. If False then the placeholder is not set
 
      You can check the debug::getLastError() static method to get more details.
 
-## `public function unset($variableName)`
+## `unset()`
 
 This method unsets a specified placeholder variable. Note that after unsetting a set placeholder variable, the corresponding placeholder in the HTML template will be rendered as defined in the source. If you need to mask a placeholder, use the var() method to set the variable to an empty string (''). This method always returns true, even if the variable does not exist.
+
+`public function unset($variableName)`
 
  * **Parameters:** `$variableName` — `string` — Name of placeholder variable to unset.
  * **Returns:** `true` — This method always returns true, even if there was no variable to unset.
  * **See also:** template::var()
 
-## `public function getElementById($elementID, $PathToFileContainingElementID, $onlyInnerHTML=false)`
+## `getElementById()`
 
-Get an HTML element identified by it's ID attribute from a ressource content loaded by loadHtmlRessource
+Get an HTML element identified by it's ID attribute from a ressource content loaded by loadHtmlRessource.
+
+`getElementById($elementID, $PathToFileContainingElementID, $onlyInnerHTML=false)`
 
  * **Parameters:**
    * `$elementID` — `string` — The ID value of the attribute that you want to extract.
@@ -104,9 +114,11 @@ Get an HTML element identified by it's ID attribute from a ressource content loa
 
      - Error details can be obtained by calling the object's getLastError() method.
 
-## `public function render($clearUnusedPlaceholders=false)`
+## `render()`
 
 Render the HTML template, replacing set placeholder values set by the set() method.
+
+`public function render($clearUnusedPlaceholders=false)`
 
  * **Parameters:** `$clearUnusedPlaceholders` — `bool` — Remove any placeholders from the template at render time that may not have been set. Default: False
  * **Returns:** `string` — HTML output
