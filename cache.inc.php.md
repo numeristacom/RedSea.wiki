@@ -19,18 +19,6 @@ Note that div ID's must be unique otherwise the lookup will generate errors.
 
 If you include variable placeholders with the same in the template or in any external ressources, when the output is rendered, they will all be replaced with the last value set for that variable placeholder.
 
-## `private $variableArray = array()`
-
-Stores the variables and values in memory until they are rendered into the template.
-
-## `private $TemplateContent = null`
-
-Stores HTML template data set by the constructor. This is what will end up being rendered.
-
-## `private $templateVariableDelimiter = null`
-
-Stores the value used to encapsulate template variables.
-
 ## `__construct()`
 
 Class constructor that is set with an HTML template to load and process.
